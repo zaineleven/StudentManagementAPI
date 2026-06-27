@@ -1,0 +1,58 @@
+@StudentManagementAPI_HostAddress = http://localhost:5092
+
+### Get all students
+GET {{StudentManagementAPI_HostAddress}}/api/Students
+Accept: application/json
+
+### Get student by roll number
+GET {{StudentManagementAPI_HostAddress}}/api/Students/by-rollno/CS001
+Accept: application/json
+
+### Add a new student
+POST {{StudentManagementAPI_HostAddress}}/api/Students
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="Name"
+
+John Doe
+------FormBoundary
+Content-Disposition: form-data; name="RollNo"
+
+CS001
+------FormBoundary
+Content-Disposition: form-data; name="Email"
+
+john@example.com
+------FormBoundary
+Content-Disposition: form-data; name="Phone"
+
+1234567890
+------FormBoundary
+Content-Disposition: form-data; name="Department"
+
+Computer Science
+------FormBoundary
+Content-Disposition: form-data; name="Semester"
+
+3
+------FormBoundary--
+
+### Delete a student by roll number
+DELETE {{StudentManagementAPI_HostAddress}}/api/Students/CS001
+Accept: application/json
+
+### Update a student by roll number
+PUT {{StudentManagementAPI_HostAddress}}/api/Students/CS001
+Content-Type: application/json
+
+{
+  "name": "John Updated",
+  "rollNo": "CS001",
+  "email": "john.updated@example.com",
+  "phone": "9876543210",
+  "department": "Computer Science",
+  "semester": 4
+}
+
+###
